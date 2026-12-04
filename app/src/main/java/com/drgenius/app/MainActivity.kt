@@ -25,6 +25,7 @@ class MainActivity : Activity() {
     private val teal = Color.parseColor("#2EC4B6")
     private lateinit var status: TextView
     private lateinit var toggle: Button
+    private val chips = mutableMapOf<Int, Button>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,9 +41,20 @@ class MainActivity : Activity() {
         }
         root.addView(text("👁️", 72f, gold))
         root.addView(text("Dr. Genius", 32f, gold, bold = true))
-        root.addView(text("تذكير كل ربع ساعة: ارمش بعينيك وانظر بعيدًا عن الموبايل", 16f, Color.WHITE).apply {
+        root.addView(text("تذكير دوري: ارمش بعينيك وانظر بعيدًا عن الموبايل", 16f, Color.WHITE).apply {
             setPadding(0, 24, 0, 48); gravity = Gravity.CENTER
         })
+        root.addView(text("كل كام دقيقة؟", 16f, Color.WHITE))
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+        for (m in listOf(5, 10, 15)) {
+            val b = Button(this).apply {
+                text = "$m د"
+                setOnClickListener { onInterval(m) }
+            }
+            chips[m] = b
+            row.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(8, 16, 8, 32) })
+        }
+        root.addView(row, LinearLayout.LayoutParams(-1, -2))
         status = text("", 18f, teal, bold = true)
         root.addView(status)
         toggle = Button(this).apply {
@@ -92,11 +104,26 @@ class MainActivity : Activity() {
         refresh()
     }
 
+    private fun onInterval(m: Int) {
+        Scheduler.setMinutes(this, m)
+        if (Scheduler.isEnabled(this)) { Scheduler.cancel(this); Scheduler.scheduleNext(this) }
+        refresh()
+    }
+
     override fun onResume() { super.onResume(); refresh() }
 
     private fun refresh() {
         val on = Scheduler.isEnabled(this)
-        status.text = if (on) "✅ التذكير شغّال (كل 15 دقيقة)" else "⏸️ التذكير متوقف"
+        val min = Scheduler.minutes(this)
+        status.text = if (on) "✅ التذكير شغّال (كل $min دقيقة)" else "⏸️ التذكير متوقف"
+        for ((m, b) in chips) {
+            val sel = m == min
+            b.setTextColor(if (sel) navy else Color.WHITE)
+            b.background = GradientDrawable().apply {
+                cornerRadius = 40f
+                setColor(if (sel) teal else Color.parseColor("#1B2B3F"))
+            }
+        }
         toggle.text = if (on) "إيقاف التذكير" else "تشغيل التذكير"
         toggle.background = GradientDrawable().apply {
             cornerRadius = 40f
