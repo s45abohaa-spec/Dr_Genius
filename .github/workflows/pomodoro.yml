@@ -21,9 +21,9 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
         working-directory: pomodoro
-      - run: cp pomodoro/app/build/outputs/apk/debug/app-debug.apk Pomodoro.apk
+      - run: cp pomodoro/app/build/outputs/apk/debug/app-debug.apk DrTime.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: pomodoro-v1.0-${{ github.run_number }}
-          name: Pomodoro ${{ github.run_number }}
-          files: Pomodoro.apk
+          name: Dr.Time ${{ github.run_number }}
+          files: DrTime.apk
