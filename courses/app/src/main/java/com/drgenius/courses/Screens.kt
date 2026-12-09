@@ -107,7 +107,7 @@ class HomeActivity : Base() {
         add(button("تسجيل خروج", false) { logout() }, 18)
     }
 
-    private fun refresh() = job {
+    private fun refresh(): Unit = job {
         val (s, online) = Repo.me()
         if (s == null) {
             if (online) blocked("الحساب ده مش مكتمل. سجّل خروج واعمل حساب جديد، أو كلّم المدرس.")
@@ -183,7 +183,7 @@ class CourseActivity : Base() {
         load()
     }
 
-    private fun load() = job {
+    private fun load(): Unit = job {
         val list = Repo.lessons(cid)
         clear()
         if (list.isEmpty()) note("لسه مفيش دروس في الكورس ده.")

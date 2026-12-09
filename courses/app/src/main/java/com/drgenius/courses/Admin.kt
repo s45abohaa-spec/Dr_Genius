@@ -22,7 +22,7 @@ class AdminActivity : Base(secure = false) {
         load()
     }
 
-    private fun load() = job {
+    private fun load(): Unit = job {
         val list = Repo.courses()
         clear()
         add(button("➕ كورس جديد") {
@@ -101,7 +101,7 @@ class AdminCourseActivity : Base(secure = false) {
         }
     }
 
-    private fun load() = job {
+    private fun load(): Unit = job {
         val list = Repo.lessons(cid)
         clear()
         add(button("⬆ رفع فيديو جديد") { pick.launch("video/*") }, 4)
@@ -202,7 +202,7 @@ class AdminStudentsActivity : Base(secure = false) {
         load()
     }
 
-    private fun load() = job {
+    private fun load(): Unit = job {
         courses = Repo.courses()
         all = Repo.students().filter { !it.email.equals(BuildConfig.TEACHER_EMAIL, true) }
         render()
