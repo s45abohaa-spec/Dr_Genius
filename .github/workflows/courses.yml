@@ -1,4 +1,4 @@
-name: Build Dr.Course APK
+name: Build Dr.Genius Courses APK
 on:
   push:
     branches: [main, 'claude/**']
@@ -34,14 +34,14 @@ jobs:
           TEACHER_EMAIL: ${{ secrets.TEACHER_EMAIL }}
         run: gradle assembleDebug --no-daemon
         working-directory: courses
-      - run: cp courses/app/build/outputs/apk/debug/app-debug.apk DrCourse.apk
+      - run: cp courses/app/build/outputs/apk/debug/app-debug.apk DrGeniusCourses.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: DrCourse-apk
-          path: DrCourse.apk
+          name: DrGeniusCourses-apk
+          path: DrGeniusCourses.apk
       - uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
           tag_name: course-v1.0-${{ github.run_number }}
-          name: Dr.Course ${{ github.run_number }}
-          files: DrCourse.apk
+          name: Dr.Genius Courses ${{ github.run_number }}
+          files: DrGeniusCourses.apk

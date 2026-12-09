@@ -146,7 +146,7 @@ class AdminCodesActivity : Base(secure = false) {
 
     private fun share(codes: List<String>) {
         val c = current ?: return
-        val text = "أكواد تفعيل كورس \"${c.title}\" على Dr.Course:\n" + codes.joinToString("\n")
+        val text = "أكواد تفعيل كورس \"${c.title}\" على Dr.Genius:\n" + codes.joinToString("\n")
         startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "مشاركة الأكواد"))
     }
 

@@ -22,7 +22,7 @@ class MainActivity : Base() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!App.configured) {
-            page("Dr.Course")
+            page("Dr.Genius")
             note("التطبيق لسه محتاج يتربط بالسيرفر (Firebase).\n\nلو إنت المدرس: اتبع الخطوات اللي في ملف courses/README.md في الريبو، وبعدها نزّل النسخة الجديدة من التطبيق.", WHITE)
             return
         }
@@ -41,7 +41,7 @@ class AuthActivity : Base() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        page("Dr.Course")
+        page("Dr.Genius")
         render()
     }
 

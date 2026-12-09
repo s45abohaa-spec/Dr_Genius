@@ -1,5 +1,5 @@
 rules_version = '2';
-// Dr.Course — Storage rules. Replace TEACHER@EMAIL.COM with the teacher's email.
+// Dr.Genius — Storage rules. Replace TEACHER@EMAIL.COM with the teacher's email.
 // Only active students who own the course can download its videos.
 service firebase.storage {
   match /b/{bucket}/o {
