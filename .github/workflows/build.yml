@@ -2,7 +2,7 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['pomodoro/**', '.github/workflows/pomodoro.yml']
+    paths-ignore: ['pomodoro/**', '.github/workflows/pomodoro.yml', 'courses/**', '.github/workflows/courses.yml']
   workflow_dispatch:
 permissions:
   contents: write

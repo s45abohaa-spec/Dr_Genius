@@ -1,0 +1,47 @@
+name: Build Dr.Course APK
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['courses/**', '.github/workflows/courses.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Signing key
+        env:
+          SIGNING_KEY_B64: ${{ secrets.SIGNING_KEY_B64 }}
+        run: |
+          if [ -n "$SIGNING_KEY_B64" ]; then
+            echo "$SIGNING_KEY_B64" | base64 -d > "$RUNNER_TEMP/drcourse.jks"
+            echo "SIGNING_KEY_FILE=$RUNNER_TEMP/drcourse.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No SIGNING_KEY_B64 secret: each new APK will need students to uninstall the old one first."
+          fi
+      - name: Build debug APK
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          TEACHER_EMAIL: ${{ secrets.TEACHER_EMAIL }}
+        run: gradle assembleDebug --no-daemon
+        working-directory: courses
+      - run: cp courses/app/build/outputs/apk/debug/app-debug.apk DrCourse.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DrCourse-apk
+          path: DrCourse.apk
+      - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
+        with:
+          tag_name: course-v1.0-${{ github.run_number }}
+          name: Dr.Course ${{ github.run_number }}
+          files: DrCourse.apk

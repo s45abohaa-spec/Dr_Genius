@@ -1,0 +1,59 @@
+rules_version = '2';
+// Dr.Course — Firestore rules. Replace TEACHER@EMAIL.COM with the teacher's email (2 places: here and storage.rules).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.email == 'TEACHER@EMAIL.COM'; }
+
+    match /courses/{cid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+      match /lessons/{lid} {
+        allow read: if signedIn();
+        allow write: if isAdmin();
+      }
+    }
+
+    match /users/{uid} {
+      function isMe() { return signedIn() && request.auth.uid == uid; }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+      // A student can only claim a phone when the teacher has unlinked the old one.
+      function claimDevice() {
+        return changed().hasOnly(['deviceId']) && resource.data.deviceId == '';
+      }
+
+      // A student can only add one course, paid for with an unused code in the same write.
+      function redeem() {
+        let code = request.resource.data.lastCode;
+        let before = get(/databases/$(db)/documents/codes/$(code)).data;
+        let after = getAfter(/databases/$(db)/documents/codes/$(code)).data;
+        return changed().hasOnly(['courses', 'lastCode'])
+          && before.used == false
+          && after.used == true && after.usedBy == uid
+          && request.resource.data.courses.diff(resource.data.courses).affectedKeys() == [after.courseId].toSet()
+          && !(after.courseId in resource.data.courses)
+          && request.resource.data.courses[after.courseId] == code;
+      }
+
+      allow read: if isAdmin() || isMe();
+      allow create: if isMe()
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'deviceId', 'active', 'courses', 'createdAt'])
+        && request.resource.data.active == true
+        && request.resource.data.courses.size() == 0
+        && request.resource.data.email != 'TEACHER@EMAIL.COM';
+      allow update: if isAdmin() || (isMe() && resource.data.active == true && (claimDevice() || redeem()));
+      allow delete: if isAdmin();
+    }
+
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn()
+        && resource.data.used == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedBy', 'usedAt'])
+        && request.resource.data.used == true
+        && request.resource.data.usedBy == request.auth.uid);
+    }
+  }
+}

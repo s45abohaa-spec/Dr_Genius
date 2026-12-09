@@ -1,0 +1,14 @@
+rules_version = '2';
+// Dr.Course — Storage rules. Replace TEACHER@EMAIL.COM with the teacher's email.
+// Only active students who own the course can download its videos.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() { return request.auth != null && request.auth.token.email == 'TEACHER@EMAIL.COM'; }
+    function me() { return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data; }
+
+    match /videos/{courseId}/{file} {
+      allow write, delete: if isAdmin();
+      allow read: if isAdmin() || (request.auth != null && me().active == true && courseId in me().courses);
+    }
+  }
+}
