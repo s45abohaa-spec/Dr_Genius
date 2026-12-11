@@ -1,0 +1,116 @@
+/* Dr. Genius – memo style (WeasyPrint) */
+:root {
+  --teal: #0f766e; --teal-dark: #134e4a; --teal-light: #e6f4f2;
+  --orange: #ea580c; --green: #15803d; --purple: #7c3aed;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+  background: url("watermark.svg") center / 150mm auto no-repeat;
+  @bottom-center {
+    content: counter(page);
+    font: 800 13pt "Noto Sans";
+    color: #fff;
+    background: var(--teal);
+    border-radius: 12pt;
+    padding: 4pt 16pt;
+    margin-bottom: 7mm;
+    height: 18pt;
+    width: auto;
+  }
+}
+@page cover {
+  margin: 0;
+  background: linear-gradient(160deg, #134e4a 0%, #0f766e 55%, #14b8a6 100%);
+  @bottom-center { content: none; }
+}
+@page toc { @bottom-center { content: none; } }
+
+html { font: 11pt/1.55 "Noto Serif"; color: #1f2937; }
+body { margin: 0; }
+b, strong { font-weight: 800; color: #111; }
+.k, .lead { font-weight: 800; color: var(--orange); }   /* key term / list-intro line */
+
+/* ---------- cover ---------- */
+.cover {
+  page: cover; height: 297mm; box-sizing: border-box;
+  padding: 30mm 22mm; color: #fff; font-family: "Noto Sans";
+  display: flex; flex-direction: column; justify-content: center;
+}
+.cover .brand { font-size: 26pt; font-weight: 800; letter-spacing: .5pt; }
+.cover .tag {
+  display: inline-block; align-self: flex-start; margin: 10pt 0 34pt;
+  background: var(--orange); color: #fff; font-weight: 700; font-size: 12pt;
+  padding: 5pt 16pt; border-radius: 14pt;
+}
+.cover .card {
+  background: #fff; color: var(--teal-dark); border-radius: 14pt;
+  padding: 22pt 24pt; border-left: 8pt solid var(--orange);
+}
+.cover .card .title { font-size: 24pt; font-weight: 800; line-height: 1.25; }
+.cover .card .sub { margin-top: 8pt; font-size: 12pt; color: #475569; }
+
+/* ---------- TOC ---------- */
+.toc { page: toc; break-before: page; font-family: "Noto Sans"; }
+.toc ol { list-style: none; padding: 0; }
+.toc li { margin: 6pt 0; border-bottom: 1px dotted #94a3b8; }
+.toc li.l2 { margin-left: 16pt; font-size: 10pt; color: #475569; }
+.toc li { display: flex; justify-content: space-between; padding: 2pt 0; }
+.toc .pg { color: var(--teal); }
+
+/* ---------- headings ---------- */
+h1 {
+  break-before: page; break-after: avoid;
+  font: 800 17pt/1.3 "Noto Sans"; color: #fff;
+  background: var(--teal); padding: 9pt 14pt; border-radius: 8pt;
+  border-bottom: 5pt solid var(--orange); margin: 0 0 14pt;
+}
+h1.first { break-before: auto; }
+h2 {
+  break-after: avoid; display: inline-block;
+  font: 700 12.5pt/1.3 "Noto Sans"; color: #fff;
+  padding: 4pt 14pt; border-radius: 14pt; margin: 14pt 0 8pt;
+  background: var(--orange);
+}
+h2.green { background: var(--green); }
+h2.purple { background: var(--purple); }
+h3 { break-after: avoid; font: 700 11.5pt "Noto Sans"; color: var(--teal-dark); margin: 10pt 0 4pt; }
+/* keep a heading with what follows it */
+h2 + *, h3 + * { break-before: avoid; }
+
+/* ---------- boxes ---------- */
+.box {
+  border: 1.6pt solid var(--teal); border-radius: 10pt;
+  padding: 8pt 12pt; margin: 8pt 0; background: #fff;
+  break-inside: avoid;
+}
+.box.long { break-inside: auto; }
+.box.explain { border-color: var(--teal); background: rgba(230,244,242,.55); }
+.box.key     { border-color: var(--orange); background: rgba(255,237,213,.55); }
+.box.note    { border-color: var(--purple); background: rgba(237,233,254,.55); }
+.box > :first-child { margin-top: 0; }
+.box > :last-child { margin-bottom: 0; }
+
+p, li { break-inside: avoid; orphans: 3; widows: 3; }
+p { margin: 4pt 0; }
+ul, ol { margin: 4pt 0; padding-left: 18pt; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 10pt; break-inside: avoid; }
+table.long { break-inside: auto; }
+th { background: var(--teal); color: #fff; font-family: "Noto Sans"; }
+th, td { border: 1px solid #94a3b8; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+tr { break-inside: avoid; }
+tr:nth-child(even) td { background: rgba(241,245,249,.7); }
+
+/* ---------- MCQ ---------- */
+.mcq { break-inside: avoid; margin: 6pt 0 10pt; }
+.mcq .q { font-weight: 700; }
+.mcq ol { list-style: none; padding-left: 14pt; margin: 2pt 0; }
+
+/* ---------- figures ---------- */
+figure { margin: 8pt 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 220mm; }
+figure.slide img { border: 1px solid #cbd5e1; border-radius: 6pt; }
+figcaption { font-size: 9.5pt; color: #475569; margin-top: 3pt; }
