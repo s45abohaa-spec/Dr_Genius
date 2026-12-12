@@ -1,0 +1,37 @@
+{
+  "subject": "Pediatrics",
+  "middle": "Final Revision Notes",
+  "brand": "DR. GENIUS",
+  "pdf_title": "Pediatrics – Final Revision Notes",
+  "output": "Pediatrics - Dr. Genius.pdf",
+  "parts": [
+    "ch01.html",
+    "ch02.html",
+    "ch03.html",
+    "ch04.html",
+    "ch05.html",
+    "ch06.html",
+    "ch07.html"
+  ],
+  "cover": {
+    "title": "PEDIATRICS",
+    "title_pt": 54,
+    "subtitle": "PEDIATRIC NEUROLOGY",
+    "sub_pt": 19,
+    "medal": "../pediatrics/img/nm-stairs.jpg",
+    "icons": [
+      [
+        "brain",
+        "Neuromuscular &amp;<br>CNS Disorders"
+      ],
+      [
+        "steth",
+        "Clinical<br>Assessment"
+      ],
+      [
+        "pill",
+        "Lectures, Tutorials<br>&amp; CBLs"
+      ]
+    ]
+  }
+}

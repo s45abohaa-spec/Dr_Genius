@@ -72,3 +72,5 @@ table.t tr:nth-child(even) td:first-child{ background:var(--pink2); }
 .toc .ch .dots, .toc .ch .pg{ color:var(--red); }
 .toc .pg{ white-space:nowrap; padding-left:.5mm; }
 .pb{ break-before:page; }
+section.chapter-start ~ section.chapter-start{ break-before:page; }
+.row > figure img + img{ margin-top:2mm; }

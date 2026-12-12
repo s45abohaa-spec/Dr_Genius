@@ -57,7 +57,7 @@ def find_pages(pdf, entries):
     res, k = [], 0
     for e in entries:
         key = norm(e["text"])
-        while k < len(marks) and marks[k][0] != key:
+        while k < len(marks) and not marks[k][0].startswith(key):
             k += 1
         if k == len(marks):
             raise SystemExit("heading not found in outline: " + e["text"])
@@ -98,7 +98,8 @@ def main(book_dir):
     book_dir = os.path.abspath(book_dir)
     cfg = json.load(open(os.path.join(book_dir, "book.json"), encoding="utf-8"))
     build = os.path.join(book_dir, "build"); os.makedirs(build, exist_ok=True)
-    content = open(os.path.join(book_dir, "content.html"), encoding="utf-8").read()
+    parts = cfg.get("parts", ["content.html"])
+    content = "\n".join(open(os.path.join(book_dir, f), encoding="utf-8").read() for f in parts)
 
     # 1. content pages
     src = os.path.join(book_dir, "_content.html")
