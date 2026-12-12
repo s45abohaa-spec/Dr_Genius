@@ -1,0 +1,74 @@
+/* Dr. Genius – Final Revision Notes : inner-page style */
+@page { size: A4; margin: 18mm 16mm 19mm 16mm; }
+:root{
+  --navy:#1f3a6e; --red:#b5233f; --cream:#fbf7f0; --hl:#fff176;
+  --blue-bg:#e6f0fb; --pink:#fbe4e9; --pink2:#fdf0f3; --tbl-line:#9db6dc;
+  --green-bg:#e2efd9; --green:#6fa55b; --text:#222;
+}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{ margin:0; font-family:Verdana, sans-serif; font-size:10.5pt; line-height:1.68; color:var(--text); background:var(--cream); }
+b,strong{ font-weight:bold; color:#111; }
+mark{ background:var(--hl); color:#111; font-weight:bold; padding:0 1px; }
+.r{ color:var(--red); font-weight:bold; }
+p{ margin:0 0 6pt; }
+
+/* chapter title bar */
+h1.chapter{ background:var(--navy); color:#fff; text-align:center; text-transform:uppercase;
+  font-size:17.5pt; line-height:1.4; margin:0 0 6mm; padding:3.2mm 6mm; border-bottom:1.2mm solid var(--red); letter-spacing:.3pt; break-after:avoid; }
+/* section bar */
+h2.sec{ background:var(--navy); color:#fff; font-size:13pt; line-height:1.3; margin:7mm 0 4mm; padding:2.2mm 4mm; border-bottom:.9mm solid var(--red); break-after:avoid; }
+h2.sec.center{ text-align:center; }
+/* red label with rule */
+h3.lbl{ margin:5mm 0 2.5mm; border-bottom:1px solid var(--red); font-size:10.5pt; line-height:1.35; break-after:avoid; }
+h3.lbl span{ display:inline-block; background:var(--red); color:#fff; padding:.3mm 3mm; }
+h3.lbl.dia span::before{ content:"\25C6"; margin-right:2.5mm; }
+/* small headings */
+h4.u{ color:var(--navy); text-decoration:underline; font-size:11pt; margin:4mm 0 1mm; break-after:avoid; }
+h4.n{ color:var(--navy); font-size:11pt; margin:3.5mm 0 1mm; break-after:avoid; }
+h4.rd{ color:var(--red); font-size:11pt; margin:3mm 0 1mm; break-after:avoid; }
+h4.chk::before{ content:"\2714"; margin-right:1mm; }
+
+/* lists */
+ul.b, ul.d{ list-style:none; margin:0 0 2mm; padding:0; }
+ul.b > li{ position:relative; padding-left:5.5mm; margin:0 0 1.6mm; }
+ul.b > li::before{ content:"\2022"; position:absolute; left:1.2mm; top:0; font-size:9pt; color:var(--navy); font-weight:bold; }
+ul.d > li{ position:relative; padding-left:6mm; margin:0 0 1.4mm; }
+ul.d > li::before{ content:"\2013"; position:absolute; left:1mm; color:var(--navy); font-weight:bold; }
+li > ul.d{ margin-top:1.4mm; margin-left:2mm; }
+ol.n{ margin:0 0 2mm; padding-left:7mm; }
+ol.n > li{ margin:0 0 1.4mm; padding-left:1mm; }
+ol.n > li::marker{ color:var(--navy); font-weight:bold; }
+
+/* boxes */
+.defbox{ background:var(--blue-bg); border:1.5px solid var(--navy); padding:3mm 4mm; margin:0 0 5mm; break-inside:avoid; }
+.greenbox{ background:var(--green-bg); border:1.5px solid var(--green); padding:3mm 4mm; margin:4mm 0; break-inside:avoid; }
+.greenbox ul.b{ margin-bottom:0; }
+.boxtitle{ color:var(--red); font-weight:bold; margin-bottom:1mm; }
+
+/* text + picture block */
+.blk{ break-inside:avoid; }
+.row{ display:flex; gap:5mm; align-items:flex-start; }
+.row > .txt{ flex:1; }
+.row > figure{ margin:1mm 0 0; flex:0 0 46mm; }
+.row > figure img{ width:100%; display:block; }
+
+/* tables */
+table.t{ width:100%; border-collapse:collapse; font-size:9.5pt; line-height:1.4; margin:2mm 0 4mm; break-inside:avoid; }
+table.t th{ background:var(--navy); color:#fff; text-align:left; padding:1.6mm 2.2mm; border:1px solid var(--navy); }
+table.t td{ padding:1.6mm 2.2mm; border:1px solid var(--tbl-line); }
+table.t tr:nth-child(odd) td{ background:var(--blue-bg); }
+table.t tr:nth-child(even) td{ background:#fff; }
+table.t td:first-child{ color:var(--navy); font-weight:bold; }
+table.t tr:nth-child(odd) td:first-child{ background:var(--pink); }
+table.t tr:nth-child(even) td:first-child{ background:var(--pink2); }
+
+/* contents page */
+.toc h1.chapter{ text-transform:none; font-size:18pt; }
+.toc .ch{ display:flex; color:var(--navy); font-weight:bold; font-size:11pt; margin:4mm 0 .8mm; }
+.toc .it{ display:flex; font-size:8.6pt; line-height:1.6; padding-left:3.5mm; }
+.toc .ch .ttl, .toc .it .ttl{ white-space:nowrap; }
+.toc .dots{ flex:1; overflow:hidden; white-space:nowrap; }
+.toc .dots::after{ content:"................................................................................................................................................................................................................................"; }
+.toc .ch .dots, .toc .ch .pg{ color:var(--red); }
+.toc .pg{ white-space:nowrap; padding-left:.5mm; }
+.pb{ break-before:page; }

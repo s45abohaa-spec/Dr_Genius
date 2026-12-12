@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+@page{ size:A4; margin:0; }
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{ margin:0; }
+.cover{ position:relative; width:210mm; height:297mm; overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 40% at 8% 18%, rgba(0,160,200,.22), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 80%, rgba(255,140,20,.16), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 52%, rgba(10,60,80,.55), transparent 75%),
+    #02080b; font-family:Montserrat, Arial, sans-serif; color:#fff; }
+#fx{ position:absolute; inset:0; }
+.top{ position:absolute; top:0; left:0; width:210mm; display:block;
+  -webkit-mask-image:linear-gradient(#000 70%, transparent); }
+.title{ position:absolute; top:40mm; width:100%; text-align:center; font-family:Cinzel, serif; font-weight:900;
+  font-size:__TITLE_PT__pt; letter-spacing:1pt; line-height:1;
+  background:linear-gradient(180deg,#fffbea 0%,#f3dc9a 28%,#c99a45 48%,#7d5520 52%,#e9c97a 68%,#fff2c4 82%,#a77a33 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 1.2mm rgba(255,190,90,.35)) drop-shadow(0 .6mm .4mm rgba(0,0,0,.9)); }
+.sub{ position:absolute; top:calc(40mm + __TITLE_PT__pt * 1.08); width:100%; display:flex; align-items:center; justify-content:center; gap:5mm;
+  font-family:Cinzel, serif; font-weight:600; font-size:__SUB_PT__pt; letter-spacing:3pt; color:#cfeff6; text-shadow:0 0 2mm rgba(0,220,255,.45); }
+.sub::before,.sub::after{ content:""; width:16mm; height:.35mm; background:linear-gradient(90deg,transparent,#3fd4ea,transparent); }
+.medal{ position:absolute; left:50%; top:93mm; width:118mm; height:118mm; transform:translateX(-50%); border-radius:50%;
+  padding:1.6mm; background:conic-gradient(from 200deg,#22d3ee,#0ea5b7,#ffb347,#ff8a00,#ffd27a,#22d3ee);
+  box-shadow:-6mm -2mm 14mm rgba(34,211,238,.45), 6mm 3mm 14mm rgba(255,140,0,.45); }
+.medal img{ width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; border:1.2mm solid #02080b; box-sizing:border-box; }
+.medal::after{ content:""; position:absolute; inset:1.6mm; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.18), transparent 45%), radial-gradient(circle, transparent 60%, rgba(2,8,11,.55)); }
+.icons{ position:absolute; top:220mm; left:18mm; right:18mm; display:flex; justify-content:space-around; align-items:flex-start; }
+.ic{ width:52mm; text-align:center; font-size:10.5pt; line-height:1.3; color:#e9f6f8; font-weight:500; }
+.ic .c{ width:17mm; height:17mm; margin:0 auto 3mm; border-radius:50%; border:.6mm solid #d9a441; background:#03141a;
+  box-shadow:0 0 3mm rgba(217,164,65,.45), inset 0 0 3mm rgba(34,211,238,.25); display:flex; align-items:center; justify-content:center; }
+.ic svg{ width:10mm; height:10mm; stroke:#38d6ec; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 .8mm rgba(56,214,236,.8)); }
+.sep{ width:.3mm; height:24mm; margin-top:2mm; background:linear-gradient(transparent,rgba(120,200,215,.6),transparent); }
+.bottom{ position:absolute; bottom:0; left:0; width:210mm; display:block;
+  -webkit-mask-image:linear-gradient(transparent, #000 25%); }
+</style></head>
+<body><div class="cover">
+<svg id="fx" viewBox="0 0 210 297" preserveAspectRatio="none"></svg>
+<img class="top" src="cover_top.png">
+<div class="title">__TITLE__</div>
+<div class="sub">__SUBTITLE__</div>
+<div class="medal"><img src="__MEDAL__"></div>
+<div class="icons">
+  <div class="ic"><div class="c">__ICON1__</div>__LABEL1__</div>
+  <div class="sep"></div>
+  <div class="ic"><div class="c">__ICON2__</div>__LABEL2__</div>
+  <div class="sep"></div>
+  <div class="ic"><div class="c">__ICON3__</div>__LABEL3__</div>
+</div>
+<img class="bottom" src="cover_bottom.png">
+</div>
+<script>
+// glowing particles (cyan on the left, amber on the right), deterministic
+let s=7; const rnd=()=>{ s=(s*16807)%2147483647; return s/2147483647; };
+const fx=document.getElementById('fx'); let h='<defs><filter id="g"><feGaussianBlur stdDeviation="0.35"/></filter></defs>';
+for(let i=0;i<170;i++){ const x=rnd()*210, y=30+rnd()*230; const amber = x>105 ? rnd()<.8 : rnd()<.2;
+  const r=.15+rnd()*rnd()*.9, o=.35+rnd()*.6; const col=amber?'#ffad3b':'#3fe0f5';
+  h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="${o}" filter="url(#g)"/>`; }
+h+='<path d="M -5 250 Q 40 215 70 245" stroke="#21c7de" stroke-width=".7" fill="none" opacity=".55" filter="url(#g)"/>';
+h+='<path d="M 215 175 Q 175 200 160 255" stroke="#ff9a2e" stroke-width=".6" fill="none" opacity=".45" filter="url(#g)"/>';
+fx.innerHTML=h;
+</script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "subject": "Kawasaki Disease",
+  "middle": "Final Revision Notes",
+  "brand": "DR. GENIUS",
+  "pdf_title": "Kawasaki Disease – Final Revision Notes",
+  "output": "Kawasaki Disease - Dr. Genius.pdf",
+  "cover": {
+    "title": "KAWASAKI",
+    "title_pt": 62,
+    "subtitle": "DISEASE IN CHILDREN",
+    "sub_pt": 19,
+    "medal": "../kawasaki/img/rash-child.jpg",
+    "icons": [
+      ["thermo", "Clinical Picture &amp;<br>Diagnosis"],
+      ["heart", "Cardiac<br>Assessment"],
+      ["drip", "Treatment &amp;<br>Follow-up"]
+    ]
+  }
+}
