@@ -1,0 +1,37 @@
+{
+ "skill": "8c08d1b6.c5b9511f",
+ "harness": "1.1",
+ "name": "التقويم ومواعيد الصلاة",
+ "prompt": "ويدجت بيعرض التاريخ الهجري والميلادي جنب بعض بتوقيت مصر. الخلفية أوف وايت فيها لمسة وردي خفيفة، والكتابة نبيتي غامق، والتاريخ الهجري لونه نحاسي. فيه نجمة ثمانية صغيرة جنب اسم اليوم، ووردة هندسية إسلامية شفافة جدا في ركن الخلفية. وفيه عداد بيعد لحد الصلاة الجاية، ومواعيد الصلوات الخمسة بطريقة الهيئة المصرية العامة للمساحة على حسب موقعي، والصلاة الجاية ملونة. وتحت سطر باقي كام يوم على رمضان بتقويم أم القرى، وفي رمضان يبقى على العيد. المتوسط زي الصورة المرجعية: العداد واسم اليوم فوق، رقمين اليوم الهجري والميلادي كبار جنب بعض بخط فاصل، وتحتهم شريط رمضان",
+ "look": {
+  "level": 1,
+  "style": "Twin dates card",
+  "idea": "Today's Hijri and Gregorian date, next prayer countdown",
+  "hero": "The two day numerals side by side, Hijri in copper, Gregorian in burgundy",
+  "archetype": "number",
+  "palette": "pinkish off-white ground, dark burgundy ink, copper Hijri and next prayer, faint burgundy rosette; deep wine-black in dark mode",
+  "type": "default, numerals bold, names semibold"
+ },
+ "hosts": [],
+ "location": true,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "عداد بيعد لحد الصلاة الجاية",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 180
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 360
+  }
+ ]
+}
