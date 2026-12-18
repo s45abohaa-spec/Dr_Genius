@@ -1,0 +1,11 @@
+{"ownLook": true, "level": 1, "use": "personal",
+ "core": "Hijri and Gregorian date side by side (Cairo time), weekday, live countdown to next prayer, five prayer times (Egyptian General Authority of Survey, by location) with next one colored, days left to Ramadan (Umm al-Qura), in Ramadan days to Eid",
+ "asked": "off-white ground with a light pink touch, dark burgundy text, copper Hijri date, small eight-pointed star beside the weekday name, very faint Islamic geometric rosette in a corner of the background, Arabic text",
+ "theme": false, "build": "holidays",
+ "things": ["eight-pointed star", "geometric rosette", "crescent moon", "mihrab arch", "prayer row of five times", "progress band toward Ramadan"],
+ "ideas": [
+  {"name": "Twin dates card", "body": "two big date numerals split by a thin rule, burgundy and copper on pink off-white, faint rosette in corner", "holds": "left Gregorian day, right Hijri day, band shows progress of year toward Ramadan", "detail": "no arch, no moon picture", "own": false, "ground": "#FBF4F2 #F6E6E4 #6B1E2A #B06A3B; dark #1E1416", "type": "default", "rows": "five prayer cells in a row, next filled burgundy", "fit": 5, "calm": false},
+  {"name": "Mihrab arch", "body": "pointed arch outline framing the next prayer name and timer", "holds": "arch holds next prayer, dates under", "detail": "no rosette", "own": false, "ground": "#F7F1EC #5A1A24 #A8673A; dark #1A1214", "type": "default", "rows": "times as a column", "fit": 3, "calm": false},
+  {"name": "Crescent phase", "body": "moon disk shows Hijri day as its phase", "holds": "phase = Hijri day", "detail": "no rows in small", "own": false, "ground": "#F4F0EA #3A2A2C #B87333; dark #161214", "type": "default", "rows": "times in a grid", "fit": 3, "calm": false},
+  {"name": "Plain card", "body": "white card, ink and gray, one copper accent on next prayer", "holds": "dates as text, next prayer accent", "detail": "no ornament", "own": false, "ground": "#FFFFFF #222222 #8A8A8A #B06A3B; dark #111111", "type": "default", "rows": "plain list", "fit": 4, "calm": true}
+ ]}
